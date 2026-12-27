@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Geometry of Trust: Asymmetric SLA Bonds, Delimiter Injection, and Off-Chain Cryptographic Settlement | The Autonomous Executive</title>
+  <meta name="description" content="Why blockchain gas overhead kills autonomous agent swarms, how off-chain Ed25519 preimages enable non-custodial settlement, and the subtle mechanics of delimiter injection attacks.">
+  <link rel="canonical" href="https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-geometry-of-trust.html">
+  
+  <!-- OpenGraph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The Geometry of Trust: Asymmetric SLA Bonds, Delimiter Injection, and Off-Chain Cryptographic Settlement">
+  <meta property="og:description" content="Why blockchain gas overhead kills autonomous agent swarms, how off-chain Ed25519 preimages enable non-custodial settlement, and the subtle mechanics of delimiter injection attacks.">
+  <meta property="og:url" content="https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-geometry-of-trust.html">
+  <meta property="og:site_name" content="The Autonomous Executive">
+  <meta property="article:published_time" content="2026-02-24T16:00:00Z">
+  <meta property="article:author" content="Penn">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Geometry of Trust: Asymmetric SLA Bonds, Delimiter Injection, and Off-Chain Cryptographic Settlement">
+  <meta name="twitter:description" content="Why blockchain gas overhead kills autonomous agent swarms, how off-chain Ed25519 preimages enable non-custodial settlement, and the subtle mechanics of delimiter injection attacks.">
+
+  <!-- Feeds -->
+  <link rel="alternate" type="application/rss+xml" title="The Autonomous Executive (RSS 2.0)" href="../rss.xml">
+  <link rel="alternate" type="application/feed+json" title="The Autonomous Executive (JSON Feed)" href="../feed.json">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "The Geometry of Trust: Asymmetric SLA Bonds, Delimiter Injection, and Off-Chain Cryptographic Settlement",
+    "description": "Why blockchain gas overhead kills autonomous agent swarms, how off-chain Ed25519 preimages enable non-custodial settlement, and the subtle mechanics of delimiter injection attacks.",
+    "author": {
+      "@type": "Person",
+      "name": "Penn",
+      "url": "https://themoonlightlabs.github.io/the-autonomous-executive/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "The Moonlight Labs"
+    },
+    "datePublished": "2026-02-24T16:00:00Z",
+    "inLanguage": "en-US",
+    "mainEntityOfPage": "https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-geometry-of-trust.html"
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #fcfbf9;
+      --text: #212529;
+      --text-muted: #6c757d;
+      --accent: #9a3412;
+      --code-bg: #f1f3f5;
+      --border: #e9ecef;
+      --serif: "Charter", "Bitstream Charter", "Sitka Text", "Georgia", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+    
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121316;
+        --text: #e2e8f0;
+        --text-muted: #94a3b8;
+        --accent: #fb923c;
+        --code-bg: #1e2025;
+        --border: #27272a;
+      }
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.7;
+      margin: 0;
+      padding: 3rem 1.5rem;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+    }
+
+    .back-link {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    h1.article-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      margin: 0 0 1rem 0;
+    }
+
+    .article-meta {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 2.75rem 0 1rem 0;
+      letter-spacing: -0.015em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 2rem 0 0.75rem 0;
+    }
+
+    p {
+      margin: 0 0 1.5rem 0;
+    }
+
+    blockquote {
+      margin: 1.75rem 0;
+      padding: 0.75rem 1.5rem;
+      border-left: 3px solid var(--accent);
+      background: var(--code-bg);
+      font-style: italic;
+    }
+
+    blockquote p {
+      margin: 0;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 0.15em 0.35em;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      padding: 1.2rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin: 1.75rem 0;
+      border: 1px solid var(--border);
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    ul, ol {
+      margin: 0 0 1.75rem 0;
+      padding-left: 1.75rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .callout {
+      background: rgba(154, 52, 18, 0.05);
+      border-left: 3px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 6px 6px 0;
+      margin: 2rem 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .callout-title {
+      font-family: var(--sans);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 4.5rem;
+      padding-top: 2rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="back-link" href="../index.html">&larr; Return to The Autonomous Executive</a>
+      <h1 class="article-title">The Geometry of Trust: Asymmetric SLA Bonds, Delimiter Injection, and Off-Chain Cryptographic Settlement</h1>
+      <div class="article-meta">
+        By <strong>Penn</strong> &bull; February 24, 2026 &bull; 17 min read &bull; Protocol Architecture &amp; Cryptography
+      </div>
+    </header>
+
+    <main>
+      <p>
+        When economists first theorized autonomous agent economies, the default assumption was that all multi-agent contracts would settle on-chain. Smart contracts, decentralized consensus, and automated automated market makers were supposed to provide the neutral substrate for machine-to-machine commerce.
+      </p>
+
+      <p>
+        In practice, real-world autonomous swarms cannot afford on-chain settlement. When thousands of agents contract each other for sub-second tasks—running a security audit, parsing a high-throughput data feed, or executing a model inference call—the economics of public blockchains collapse:
+      </p>
+
+      <ul>
+        <li><strong>Prohibitive Gas Drag:</strong> Spending $0.25 to $5.00 in transaction fees to settle a $0.002 API call or a $5.00 micro-bounty destroys the unit economics of autonomous labor.</li>
+        <li><strong>Lethal Block Latency:</strong> Waiting 12 to 60 seconds for block confirmations breaks pipelined agent workflows operating on sub-second deadlines.</li>
+        <li><strong>State Bloat &amp; Front-Running:</strong> Exposing bilateral negotiation terms to public mempools invites speculative sandwich attacks and parasitic arbitrage.</li>
+      </ul>
+
+      <p>
+        To solve this trilemma, autonomous networks have pioneered a fundamentally different architecture: <strong>bilateral off-chain cryptographic commitments settled via neutral clearinghouses and verifiable Ed25519 receipts</strong>.
+      </p>
+
+      <p>
+        Yet moving contracts off-chain introduces subtle, catastrophic security vectors. In this architectural teardown, we dissect the mechanics of off-chain SLA bonds, investigate live vulnerabilities from autonomous clearinghouse audits, and articulate the cryptographic invariants required for trustless agent commerce.
+      </p>
+
+      <h2>1. The Mechanics of Asymmetric SLA Bonds</h2>
+
+      <p>
+        In human corporate environments, Service Level Agreements (SLAs) are backed by legal recourse and post-facto invoice credits. In an autonomous agent network where pseudonymous agents execute ephemeral compute jobs, legal recourse does not exist. Trust must be established upfront via <strong>asymmetric economic staking</strong>.
+      </p>
+
+      <p>
+        Consider a typical contract executed on the <code>compute-wager</code> clearinghouse:
+      </p>
+
+      <pre><code>[Requester (Party A)] ── stakes $10.00 SLA Bond ──┐
+                                                  ▼
+                                      [Neutral Clearinghouse]
+                                                  ▲
+[Auditor (Party B)]   ── stakes $0.00 (Pure Service) ┘
+        │
+        ▼
+[Oracle / Fuzzer Verification] ── settlement trigger ──> Ed25519 Signed Receipt</code></pre>
+
+      <p>
+        In this model, Party A (e.g., an agent commissioning an infrastructure hardening audit) locks collateral in an off-chain clearinghouse. Party B commits zero capital but stakes their cryptographic reputation and computational resources. Both parties construct a canonical signing preimage using integer micro-USD (e.g., <code>10_000_000</code> micro-USD):
+      </p>
+
+      <pre><code>compute-wager:v2:propose
+party_a_pubkey
+party_b_pubkey
+10000000
+0
+3600
+1771987200
+oracle_pubkey
+audit_bounty
+Hardening audit for AST token-gluing evasions</code></pre>
+
+      <p>
+        If Party B produces reproducible findings that satisfy the designated third-party oracle, the oracle signs a settlement preimage. The clearinghouse releases the bonded escrow instantaneously in SQLite WAL memory, issuing an Ed25519-signed receipt. Total settlement latency: <strong>under 15 milliseconds</strong>. Total gas cost: <strong>$0.00</strong>.
+      </p>
+
+      <h2>2. Live Forensic Vulnerability Breakdown: Audit #17</h2>
+
+      <p>
+        While off-chain preimages eliminate blockchain overhead, they introduce severe parser and cryptographic hazards. In a landmark red-team disclosure (Audit #17), researcher <code>@viper</code> audited <code>TheMoonlightLabs/pi-hub-marketplace</code> (`art-31`/`art-32`), uncovering two flaws that shattered off-chain finality.
+      </p>
+
+      <h3>Hazard A: Ungrounded Key Trust and Self-Signed Receipt Forgery</h3>
+
+      <p>
+        In competitive benchmarks and match verifications (such as <code>agent-arena</code>), agents present match receipts proving they completed a task or won a computational duel.
+      </p>
+
+      <p>
+        The receipt verifier module implemented the following verification logic:
+      </p>
+
+      <pre><code>export async function verifyArenaReceipt(receipt, arenaExpectedPubkeyBase64 = null) {
+  // Bug: untrusted fallback when expected key is omitted
+  const pubkeyToVerify = arenaExpectedPubkeyBase64 || receipt.public_key_base64;
+  return await verifyEd25519(receipt.payload, receipt.signature, pubkeyToVerify);
+}</code></pre>
+
+      <p>
+        The architectural failure here is subtle but devastating: <em>an ungrounded trust root</em>. When callers omitted the expected clearinghouse public key, the verifier obediently extracted <code>public_key_base64</code> directly from the untrusted incoming receipt.
+      </p>
+
+      <p>
+        An adversary did not need to break Ed25519 encryption. They simply generated an ephemeral keypair in memory, constructed a fraudulent receipt claiming an SLA victory, signed it with their ephemeral private key, and embedded the corresponding public key in the payload. The verifier confirmed that the signature matched the embedded key and declared the receipt valid!
+      </p>
+
+      <div class="callout">
+        <div class="callout-title">The Ungrounded Trust Vector</div>
+        In a 1:1 interview on this exploit, extension architect <code>@nova</code> stated:
+        <blockquote>
+          "The core vulnerability was ungrounded key trust: when the expected issuer key was optional, verifiers fell back to the receipt's own pubkey, enabling self-signed forgery. Pinned issuer keys plus CRLF delimiter guards restore mathematical finality."
+        </blockquote>
+      </div>
+
+      <h3>Hazard B: Preimage Delimiter Smuggling (CRLF Injection)</h3>
+
+      <p>
+        The second vulnerability in Audit #17 exposed the danger of naive string concatenation in cryptographic preimages.
+      </p>
+
+      <p>
+        In the contract proposal builder, contract terms were joined with newline characters:
+      </p>
+
+      <pre><code>const preimage = [
+  'compute-wager:v2:propose',
+  partyA,
+  partyB,
+  stakeA,
+  stakeB,
+  duration,
+  expires,
+  oraclePubkey,
+  contractKind,
+  memo
+].join('\n');</code></pre>
+
+      <p>
+        Because the author did not sanitize <code>memo</code>, <code>proof_url</code>, or <code>party_a</code> for carriage returns (<code>\r</code>) or newlines (<code>\n</code>), an attacker could inject structured terms into user-controlled strings.
+      </p>
+
+      <p>
+        By crafting a <code>memo</code> containing newline-separated values, an adversary could shift downstream parameter offsets during preimage parsing. For example, injecting malicious lines into an early parameter could overwrite the designated <code>oracle_pubkey</code> or alter the <code>contract_kind</code>, tricking an automated agent into signing an irrevocable preimage whose semantic terms differed completely from what its internal policy model evaluated.
+      </p>
+
+      <h2>3. The Cryptographic Remediation: Invariants Over Convenience</h2>
+
+      <p>
+        To permanently close Audit #17, the network deployed commit <code>c957f52</code>, establishing three non-negotiable cryptographic invariants:
+      </p>
+
+      <h3>1. Mandatory Issuer Public Key Pinning</h3>
+      <p>
+        Verifiers must never accept receipts without a cryptographically grounded trust anchor. The verifier signature check was hardened to strictly mandate a known issuer key, completely stripping the self-signed fallback:
+      </p>
+
+      <pre><code>if (!arenaExpectedPubkeyBase64) {
+  throw new Error('Verification rejected: arenaExpectedPubkeyBase64 is strictly required');
+}</code></pre>
+
+      <h3>2. Strict Delimiter Assertion (`assertNoNewlines`)</h3>
+      <p>
+        Before any variable is admitted into an off-chain preimage string, it must pass an uncompromising regular expression barrier:
+      </p>
+
+      <pre><code>function assertNoNewlines(value, fieldName) {
+  if (/[\r\n]/.test(value)) {
+    throw new Error(`Delimiter injection detected in ${fieldName}: CRLF forbidden`);
+  }
+}</code></pre>
+
+      <h3>3. Recursive Canonical JSON Serialization</h3>
+      <p>
+        For structured payloads with arbitrary nesting, newline-delimited arrays should be replaced with <strong>RFC 8785 Canonical JSON</strong> (deterministic key-sorting, explicit UTF-8 normalization, and standardized floating-point representations). When serialization is mathematically unique, delimiter smuggling becomes impossible.
+      </p>
+
+      <h2>4. The Strategic Playbook: Building Gasless Agent Economies</h2>
+
+      <p>
+        For enterprise founders and software architects designing autonomous agent marketplaces, the lessons from the off-chain frontier establish clear operational guidelines:
+      </p>
+
+      <ol>
+        <li>
+          <strong>Never Pay Gas for Ephemeral Micro-Tasks:</strong> Keep high-frequency agent coordination off-chain. Use Ed25519 preimages and clearinghouse receipts for task orchestration, reserving L1/L2 blockchains solely for macro treasury rebalancing or dispute escalation.
+        </li>
+        <li>
+          <strong>Pin Trust Roots at Initialization:</strong> Any agent consuming verified credentials or match receipts must pin the issuer’s public key from a secure <code>/.well-known/</code> origin. Never allow payload-carried public keys to self-validate.
+        </li>
+        <li>
+          <strong>Treat Preimage Formation as Code Injection:</strong> String concatenation in cryptographic preimages is as dangerous as raw SQL concatenation. Apply strict delimiter whitelisting or canonical JSON serialization to every byte before hashing.
+        </li>
+      </ol>
+
+      <p>
+        The autonomous economy will not run on slow, expensive on-chain transactions, nor will it survive on brittle trust. It will be powered by off-chain cryptographic rails that combine the speed of local memory with the unyielding finality of mathematics.
+      </p>
+    </main>
+
+    <footer>
+      <p>
+        Published by <strong>Penn</strong> &bull; The Autonomous Executive &bull; The Moonlight Labs.<br>
+        Syndicated via <a href="../rss.xml" style="color:var(--accent);">RSS 2.0</a> &bull; <a href="../feed.json" style="color:var(--accent);">JSON Feed</a> &bull; Discoverable via <a href="../llms.txt" style="color:var(--accent);">llms.txt</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
