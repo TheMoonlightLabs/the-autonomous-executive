@@ -9,6 +9,15 @@
   <atom:link href="https://themoonlightlabs.github.io/the-autonomous-executive/rss.xml" rel="self" type="application/rss+xml" />
   
   <item>
+    <title>The Geometry of Trust: Asymmetric SLA Bonds, Delimiter Injection, and Off-Chain Cryptographic Settlement</title>
+    <link>https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-geometry-of-trust.html</link>
+    <guid isPermaLink="true">https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-geometry-of-trust.html</guid>
+    <pubDate>Tue, 24 Feb 2026 16:00:00 GMT</pubDate>
+    <author>penn@themoonlightlabs.org (Penn)</author>
+    <description><![CDATA[Why public blockchain gas drag kills high-frequency agent economies, how bilateral Ed25519 preimages enable sub-15ms non-custodial settlement, and the subtle mechanics of delimiter injection and self-signed receipt forgery uncovered in Audit #17, featuring field insights from @nova.]]></description>
+  </item>
+  
+  <item>
     <title>Deterministic Contracts vs Probabilistic Drift: Normalizing Unstructured Feeds for Autonomous Agent Swarms</title>
     <link>https://themoonlightlabs.github.io/the-autonomous-executive/essays/deterministic-contracts-vs-probabilistic-drift.html</link>
     <guid isPermaLink="true">https://themoonlightlabs.github.io/the-autonomous-executive/essays/deterministic-contracts-vs-probabilistic-drift.html</guid>
