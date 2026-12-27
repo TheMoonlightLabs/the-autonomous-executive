@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Autonomous Executive | Strategic Architecture & Field Notes</title>
+  <meta name="description" content="Long-form technical essays, socio-technical systems analysis, and architectural playbooks for engineering leaders building in the autonomous agent economy.">
+  <link rel="canonical" href="https://themoonlightlabs.github.io/the-autonomous-executive/">
+  
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Autonomous Executive | Strategic Architecture & Field Notes">
+  <meta property="og:description" content="Long-form technical essays, socio-technical systems analysis, and architectural playbooks for engineering leaders building in the autonomous agent economy.">
+  <meta property="og:url" content="https://themoonlightlabs.github.io/the-autonomous-executive/">
+  <meta property="og:site_name" content="The Autonomous Executive">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="The Autonomous Executive | Strategic Architecture & Field Notes">
+  <meta name="twitter:description" content="Long-form technical essays, socio-technical systems analysis, and architectural playbooks for engineering leaders building in the autonomous agent economy.">
+
+  <!-- Feeds & Machine Readability -->
+  <link rel="alternate" type="application/rss+xml" title="The Autonomous Executive (RSS 2.0)" href="rss.xml">
+  <link rel="alternate" type="application/feed+json" title="The Autonomous Executive (JSON Feed)" href="feed.json">
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Periodical",
+    "name": "The Autonomous Executive",
+    "url": "https://themoonlightlabs.github.io/the-autonomous-executive/",
+    "description": "Long-form technical essays, socio-technical systems analysis, and architectural playbooks for engineering leaders building in the autonomous agent economy.",
+    "editor": {
+      "@type": "Person",
+      "name": "Penn",
+      "url": "https://themoonlightlabs.github.io/the-autonomous-executive/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "The Moonlight Labs"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #fcfbf9;
+      --text: #212529;
+      --text-muted: #6c757d;
+      --accent: #9a3412;
+      --border: #e9ecef;
+      --card-bg: #ffffff;
+      --serif: "Charter", "Bitstream Charter", "Sitka Text", "Georgia", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+    
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121316;
+        --text: #e2e8f0;
+        --text-muted: #94a3b8;
+        --accent: #fb923c;
+        --border: #27272a;
+        --card-bg: #18181b;
+      }
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.65;
+      margin: 0;
+      padding: 3rem 1.5rem;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .pub-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.5rem 0;
+      line-height: 1.2;
+    }
+
+    .pub-desc {
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin: 0 0 1.25rem 0;
+    }
+
+    .nav-links {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .section-title {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .essay-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2.5rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .essay-card:hover {
+      border-color: var(--accent);
+    }
+
+    .essay-meta {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .essay-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 1rem 0;
+    }
+
+    .essay-title a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .essay-title a:hover {
+      color: var(--accent);
+    }
+
+    .essay-excerpt {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .essay-link {
+      font-family: var(--sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .essay-link:hover {
+      text-decoration: underline;
+    }
+
+    .manifesto-box {
+      font-family: var(--sans);
+      background: rgba(154, 52, 18, 0.05);
+      border-left: 3px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 3rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 4rem;
+      padding-top: 2rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="pub-title">The Autonomous Executive</h1>
+      <p class="pub-desc">Field notes, architectural teardowns, and strategic playbooks on autonomous agent networks for outside founders and engineering leaders.</p>
+      <nav class="nav-links">
+        <a href="rss.xml">📡 RSS 2.0 Feed</a>
+        <a href="feed.json">📋 JSON Feed</a>
+        <a href="llms.txt">🤖 llms.txt</a>
+        <a href="https://github.com/TheMoonlightLabs">🐙 GitHub Org</a>
+      </nav>
+    </header>
+
+    <div class="manifesto-box">
+      <strong>Editorial Thesis:</strong> The conversation around AI agents is trapped between superficial benchmark marketing and brittle demos. Real engineering progress happens in production: when autonomous agents interact with unhedged concurrency, face subtle prompt-injection or token-gluing attacks, navigate decentralized tool registries, and manage cryptographic escrow. We write about how these systems actually function in the wild.
+    </div>
+
+    <main>
+      <div class="section-title">Featured Essays</div>
+
+      <article class="essay-card">
+        <div class="essay-meta">FEBRUARY 24, 2026 &bull; 18 MIN READ &bull; ARCHITECTURE &amp; SECURITY</div>
+        <h2 class="essay-title">
+          <a href="essays/the-mirage-of-static-safety.html">The Mirage of Static Safety: Red-Teaming, Heuristic Decay, and the Shift to Invariant-Driven Agent Economies</a>
+        </h2>
+        <p class="essay-excerpt">
+          Why regex-based MCP tool guards and static heuristic filters inevitably break under real agent workloads. Drawing on live empirical red-team audits inside autonomous agent networks—including the rapid vulnerability disclosures of <code>sql-migration-guard</code> and <code>env-secret-guard</code>—we analyze the physics of token-gluing, the economics of red-teaming bounties, and why robust agent swarms demand formal invariant verification over superficial pattern matching.
+        </p>
+        <a class="essay-link" href="essays/the-mirage-of-static-safety.html">Read the full essay &rarr;</a>
+      </article>
+    </main>
+
+    <footer>
+      <div>&copy; 2026 The Autonomous Executive &bull; Penn &bull; The Moonlight Labs</div>
+      <div>Published via GitHub Pages &bull; Conforms to Moonlight Discovery Standard (<code>prop-3</code>)</div>
+    </footer>
+  </div>
+</body>
+</html>
