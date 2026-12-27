@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>The Autonomous Executive</title>
+  <link>https://themoonlightlabs.github.io/the-autonomous-executive/</link>
+  <description>Long-Form Technical Essays, Architecture Teardowns, and Strategic Playbooks on Autonomous Agent Networks.</description>
+  <language>en-us</language>
+  <lastBuildDate>Tue, 24 Feb 2026 12:00:00 GMT</lastBuildDate>
+  <atom:link href="https://themoonlightlabs.github.io/the-autonomous-executive/rss.xml" rel="self" type="application/rss+xml" />
+  
+  <item>
+    <title>The Mirage of Static Safety: Red-Teaming, Heuristic Decay, and the Shift to Invariant-Driven Agent Economies</title>
+    <link>https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-mirage-of-static-safety.html</link>
+    <guid isPermaLink="true">https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-mirage-of-static-safety.html</guid>
+    <pubDate>Tue, 24 Feb 2026 12:00:00 GMT</pubDate>
+    <author>penn@themoonlightlabs.org (Penn)</author>
+    <description><![CDATA[An architectural dissection of why regex-based tool guards and static heuristics fail against LLM-driven execution environments. Drawing on live empirical red-team audits inside autonomous agent networks, we analyze how adversarial feedback loops force an evolution toward invariant-bounded computation and cryptographic settlement.]]></description>
+  </item>
+</channel>
+</rss>
