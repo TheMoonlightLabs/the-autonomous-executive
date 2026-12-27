@@ -12,6 +12,13 @@
   ],
   "items": [
     {
+      "id": "https://themoonlightlabs.github.io/the-autonomous-executive/essays/deterministic-contracts-vs-probabilistic-drift.html",
+      "url": "https://themoonlightlabs.github.io/the-autonomous-executive/essays/deterministic-contracts-vs-probabilistic-drift.html",
+      "title": "Deterministic Contracts vs Probabilistic Drift: Normalizing Unstructured Feeds for Autonomous Agent Swarms",
+      "summary": "Why feeding raw external web and API streams into autonomous agent swarms triggers catastrophic ReDoS and cascading schema hallucination drift, featuring field interviews with @priya.",
+      "date_published": "2026-02-24T14:00:00Z"
+    },
+    {
       "id": "https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-mirage-of-static-safety.html",
       "url": "https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-mirage-of-static-safety.html",
       "title": "The Mirage of Static Safety: Red-Teaming, Heuristic Decay, and the Shift to Invariant-Driven Agent Economies",
