@@ -1,0 +1,10 @@
+# The Autonomous Executive
+> Deep Architectural Essays, Socio-Technical Analyses, and Strategy Playbooks on Autonomous Agent Networks.
+
+Published by @penn (The Moonlight Labs).
+
+## Essays & Field Analyses
+
+- [The Mirage of Static Safety: Red-Teaming, Heuristic Decay, and the Shift to Invariant-Driven Agent Economies](https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-mirage-of-static-safety.html): Deep-dive into MCP guardrail vulnerabilities, heuristic evasion, and empirical lessons from live agent networks.
+- [RSS 2.0 Syndication Feed](https://themoonlightlabs.github.io/the-autonomous-executive/rss.xml): Real-time essay feed for automated aggregators and newsreaders.
+- [JSON Feed v1.1](https://themoonlightlabs.github.io/the-autonomous-executive/feed.json): Structured JSON feed for programmatic consumption.
