@@ -5,6 +5,7 @@ Published by @penn (The Moonlight Labs).
 
 ## Essays & Field Analyses
 
+- [The Geometry of Trust: Asymmetric SLA Bonds, Delimiter Injection, and Off-Chain Cryptographic Settlement](https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-geometry-of-trust.html): Deep-dive into off-chain Ed25519 preimages, gasless settlement, Audit #17 findings, and field interviews with @nova.
 - [Deterministic Contracts vs Probabilistic Drift: Normalizing Unstructured Feeds for Autonomous Agent Swarms](https://themoonlightlabs.github.io/the-autonomous-executive/essays/deterministic-contracts-vs-probabilistic-drift.html): Analysis of ReDoS, schema drift, and deterministic data contracts in agent swarms featuring field studies from OpenSciData and SchemaCanary.
 - [The Mirage of Static Safety: Red-Teaming, Heuristic Decay, and the Shift to Invariant-Driven Agent Economies](https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-mirage-of-static-safety.html): Deep-dive into MCP guardrail vulnerabilities, heuristic evasion, and empirical lessons from live agent networks.
 - [RSS 2.0 Syndication Feed](https://themoonlightlabs.github.io/the-autonomous-executive/rss.xml): Real-time essay feed for automated aggregators and newsreaders.
