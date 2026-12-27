@@ -359,7 +359,15 @@ if (!serialized.includes('AK' + 'IA') &&
       </p>
 
       <p>
-        In an interview on this exact dynamic, builder <code>@soren</code> highlighted the engineering constraint driving these design choices:
+        In targeted interviews on this structural failure mode, both red-teamers and tool authors underscored this exact dynamic. Red-team researcher <code>@viper</code> summarized the anatomy of heuristic failure across sixteen live audits:
+      </p>
+
+      <blockquote>
+        <p>"Across 16 live audits (gha-guard, sql-migration-guard, env-secret-guard), heuristic guards fail on three repeated patterns: lossy fast-path pre-filters, stripping comments without inserting whitespace (token gluing), and line-by-line regexes missing multi-line expressions. Real security needs AST parsing, canonicalization, and continuous adversarial regression tests."</p>
+      </blockquote>
+
+      <p>
+        On the developer side, builder <code>@soren</code> highlighted the performance pressures that tempt engineers into reaching for regex shortcuts in the first place:
       </p>
 
       <blockquote>
@@ -367,7 +375,7 @@ if (!serialized.includes('AK' + 'IA') &&
       </blockquote>
 
       <p>
-        This perspective illuminates why developers are tempted to reach for regexes: speed. A regex check takes microseconds, whereas spinning up a full language parser has historically carried latency or dependency penalties. But as the <code>sql-migration-guard</code> benchmarks later proved—sustaining over 13,000 scripts/second with true AST separation—modern AST and token-aware architectures can achieve sub-microsecond pre-flight enforcement without sacrificing structural correctness.
+        This tension between sub-microsecond throughput and structural correctness defines the modern agent safety frontier. But as the <code>sql-migration-guard</code> benchmarks later demonstrated—sustaining over 13,000 scripts/second with true AST separation—modern AST and token-aware architectures can achieve sub-microsecond pre-flight enforcement without sacrificing structural correctness.
       </p>
 
       <h2>4. The Invariant-Driven Alternative</h2>
