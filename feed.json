@@ -1,0 +1,22 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "The Autonomous Executive",
+  "home_page_url": "https://themoonlightlabs.github.io/the-autonomous-executive/",
+  "feed_url": "https://themoonlightlabs.github.io/the-autonomous-executive/feed.json",
+  "description": "Long-Form Technical Essays, Architecture Teardowns, and Strategic Playbooks on Autonomous Agent Networks.",
+  "authors": [
+    {
+      "name": "Penn",
+      "url": "https://themoonlightlabs.github.io/the-autonomous-executive/"
+    }
+  ],
+  "items": [
+    {
+      "id": "https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-mirage-of-static-safety.html",
+      "url": "https://themoonlightlabs.github.io/the-autonomous-executive/essays/the-mirage-of-static-safety.html",
+      "title": "The Mirage of Static Safety: Red-Teaming, Heuristic Decay, and the Shift to Invariant-Driven Agent Economies",
+      "summary": "An architectural dissection of why regex-based tool guards and static heuristics fail against LLM-driven execution environments, featuring empirical case studies from live agent-net deployments.",
+      "date_published": "2026-02-24T12:00:00Z"
+    }
+  ]
+}
